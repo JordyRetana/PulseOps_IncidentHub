@@ -28,9 +28,23 @@
     <div class="panel-head">
       <h2><?= htmlspecialchars($page['title']) ?> workspace</h2>
       <div>
-        <input placeholder="Search <?= strtolower(htmlspecialchars($page['title'])) ?>...">
-        <button type="button">Filters</button>
-        <button type="button">New item</button>
+        <input data-search placeholder="Search <?= strtolower(htmlspecialchars($page['title'])) ?>...">
+        <select data-filter>
+          <option value="all">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Ready">Ready</option>
+          <option value="Draft">Draft</option>
+          <option value="High">High</option>
+          <option value="Connected">Connected</option>
+        </select>
+        <select data-owner>
+          <option value="all">All owners</option>
+          <option value="Ops">Ops</option>
+          <option value="Platform">Platform</option>
+          <option value="Data">Data</option>
+          <option value="Admin">Admin</option>
+        </select>
+        <button type="button" data-new-row>New item</button>
       </div>
     </div>
     <div class="module-table">
@@ -46,7 +60,7 @@
           <?php foreach ($page['rows'] as $row): ?>
             <tr>
               <?php foreach ($row as $index => $cell): ?>
-                <td>
+                <td data-label="<?= htmlspecialchars($page['columns'][$index] ?? 'Value') ?>">
                   <?php if ($index === count($row) - 1): ?>
                     <mark class="<?= strtolower((string) $cell) === 'active' ? 'active' : 'medium' ?>"><?= htmlspecialchars($cell) ?></mark>
                   <?php else: ?>
@@ -65,7 +79,7 @@
     <article class="panel">
       <h2>Operational notes</h2>
       <p>Este modulo esta conectado al layout principal y sirve como pantalla funcional de portafolio: permite navegar, filtrar visualmente y presentar datos reales de negocio.</p>
-      <div class="module-actions"><button type="button">Create task</button><button type="button">Assign owner</button><button type="button">View audit</button></div>
+      <div class="module-actions"><button type="button" data-open-panel="task">Create task</button><button type="button" data-open-panel="owner">Assign owner</button><button type="button" data-open-panel="audit">View audit</button></div>
     </article>
     <article class="panel">
       <h2>Activity stream</h2>
