@@ -9,20 +9,16 @@
   <body>
     <?php if (Auth::user()): ?>
       <aside class="sidebar">
-        <div class="brand"><span>PO</span><strong>PulseOps</strong></div>
+        <div class="brand pulse"><span>⌁</span><div><strong>PulseOps</strong><small>IncidentHub</small></div></div>
         <nav>
-          <a href="/dashboard">Command center</a>
+          <a class="active">◉ Overview</a><a>△ Incidents <b>6</b></a><a>◎ Services</a><a>♧ Alerts</a><a>☏ On-call</a><a>▤ Reports</a><a>▱ Postmortems</a><a>□ Runbooks</a><a>⚭ Integrations</a><a>⚙ Settings</a>
         </nav>
-        <form method="POST" action="/logout">
-          <button class="ghost">Salir</button>
-        </form>
+        <div class="system-card"><i></i><strong>System Status</strong><p>All Systems Operational</p><small>Last updated: 10:24:30</small></div>
       </aside>
     <?php endif; ?>
-
     <main class="<?= Auth::user() ? 'shell' : 'auth-shell' ?>">
       <?php require BASE_PATH . "/views/{$view}.php"; ?>
     </main>
     <script src="/assets/js/app.js"></script>
   </body>
 </html>
-
