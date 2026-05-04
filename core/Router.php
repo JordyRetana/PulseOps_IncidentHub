@@ -26,7 +26,13 @@ class Router
         }
 
         [$controller, $action] = $handler;
-        (new $controller())->$action();
+        $instance = new $controller();
+
+        if ($action === 'show') {
+            $instance->$action(trim($path, '/'));
+            return;
+        }
+
+        $instance->$action();
     }
 }
-

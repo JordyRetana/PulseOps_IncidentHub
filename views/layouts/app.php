@@ -8,10 +8,29 @@
   </head>
   <body>
     <?php if (Auth::user()): ?>
+      <?php $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/dashboard', PHP_URL_PATH) ?: '/dashboard'; ?>
       <aside class="sidebar">
-        <div class="brand pulse"><span>⌁</span><div><strong>PulseOps</strong><small>IncidentHub</small></div></div>
+        <div class="brand pulse"><span>PO</span><div><strong>PulseOps</strong><small>IncidentHub</small></div></div>
         <nav>
-          <a class="active">◉ Overview</a><a>△ Incidents <b>6</b></a><a>◎ Services</a><a>♧ Alerts</a><a>☏ On-call</a><a>▤ Reports</a><a>▱ Postmortems</a><a>□ Runbooks</a><a>⚭ Integrations</a><a>⚙ Settings</a>
+          <?php
+            $navItems = [
+              '/dashboard' => ['Overview', ''],
+              '/incidents' => ['Incidents', '6'],
+              '/services' => ['Services', ''],
+              '/alerts' => ['Alerts', ''],
+              '/on-call' => ['On-call', ''],
+              '/reports' => ['Reports', ''],
+              '/postmortems' => ['Postmortems', ''],
+              '/runbooks' => ['Runbooks', ''],
+              '/integrations' => ['Integrations', ''],
+              '/settings' => ['Settings', ''],
+            ];
+          ?>
+          <?php foreach ($navItems as $path => [$label, $badge]): ?>
+            <a href="<?= $path ?>" class="<?= $currentPath === $path ? 'active' : '' ?>">
+              <?= htmlspecialchars($label) ?><?= $badge ? " <b>{$badge}</b>" : '' ?>
+            </a>
+          <?php endforeach; ?>
         </nav>
         <div class="system-card"><i></i><strong>System Status</strong><p>All Systems Operational</p><small>Last updated: 10:24:30</small></div>
       </aside>
